@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <title>Motion Library — GlyphStage</title>
+  <link rel="stylesheet" href="../library.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-content">
+    <a class="brand" href="../ascii/" aria-label="GlyphStage home">
+      <img src="../demo/assets/glyphstage-logo.png" alt="" width="25" height="34">
+      GlyphStage
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../ascii/" aria-current="page">Library</a>
+      <a href="../ascii/category/cosmos/">Space</a>
+      <a href="../ascii/use/">Use cases</a>
+      <a href="../ascii/docs/">Docs</a>
+      <a href="https://github.com/7se7en72025/glyphstage">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="header-action" href="../app/">Open editor <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+<main class="frame">
+<section class="hero library-hero" aria-labelledby="library-title">
+  <div class="hero-copy">
+    <div>
+      <h1 id="library-title">Motion library</h1>
+      <p>Looping scenes drawn from text. Preview a scene or bring it into the editor.</p>
+    </div>
+    <div class="hero-actions"><a class="quiet-link" href="./use/">Use cases</a><a class="browse" href="#scenes">Browse scenes <span aria-hidden="true">↓</span></a></div>
+  </div>
+  <figure class="feature">
+  <div class="art">
+    <video id="featured-video" src="../demo/assets/saturn.webm" muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <canvas id="featured-frame" aria-label="Saturn with rings rendered in text">A text rendering of Saturn with rings.</canvas>
+    <p id="feature-error" class="feature-error" role="status" hidden>Preview unavailable.</p>
+  </div>
+  <figcaption>
+    <div class="feature-label"><strong>Saturn loop</strong><span>Space</span></div>
+    <button class="play" id="feature-play" type="button" aria-label="Play Saturn loop" disabled><span aria-hidden="true"></span></button>
+    <a class="feature-editor" href="./saturn-loop/">View scene <span aria-hidden="true">↗</span></a>
+  </figcaption>
+</figure>
+</section>
+<section class="catalog" id="scenes" aria-labelledby="scenes-title">
+  <div class="catalog-header">
+    <div class="catalog-title">
+      <h2 id="scenes-title">Scenes</h2>
+      <span class="results" id="scene-count" aria-live="polite">1 scene</span>
+    </div>
+    <div class="search-wrap">
+  <label class="sr-only" for="scene-search">Search scenes</label>
+  <input type="search" id="scene-search" placeholder="Search scenes">
+</div>
+  </div>
+  <nav class="filters" aria-label="Scene categories">
+    <a href="../ascii/#scenes" aria-current="page">All</a>
+    <a href="../ascii/category/cosmos/">Space</a>
+  </nav>
+  <div class="scene-grid">
+    <article class="scene-card" data-scene="saturn loop planet orbit rings space">
+      <a href="../ascii/saturn-loop/">
+        <div class="card-art"><img src="../demo/assets/saturn-preview.png" width="380" height="208" alt=""></div>
+        <div class="card-body"><div><h3>Saturn loop</h3><span>Space</span></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+      </a>
+    </article>
+  </div>
+  <p id="no-scenes" class="no-scenes" hidden>No scenes match your search.</p>
+</section>
+</main>
+<script type="module" src="../scene-player.js"></script>
+<script type="module" src="../library.js"></script>
+</body>
+</html>

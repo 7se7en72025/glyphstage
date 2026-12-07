@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <title>GlyphStage — Video playground</title>
+  <link rel="stylesheet" href="../demo/studio.css">
+</head>
+<body>
+  <header class="site-header">
+  <div class="header-content">
+    <a class="brand" href="../ascii/" aria-label="GlyphStage home">
+      <img src="../demo/assets/glyphstage-logo.png" alt="" width="25" height="34">
+      GlyphStage
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../ascii/">Library</a>
+      <a href="../ascii/category/cosmos/">Space</a>
+      <a href="../ascii/use/">Use cases</a>
+      <a href="../ascii/docs/">Docs</a>
+      <a href="https://github.com/7se7en72025/glyphstage">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="header-action" href="../ascii/">Browse library <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>Turn video into <span>type.</span></h1>
+      <p>Play a clip, turn it into animated text, and tune the texture live.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="stage panel" aria-label="Video preview">
+        <div class="panel-bar">
+          <h2>Preview</h2>
+          <div class="switch" role="group" aria-label="Preview mode">
+            <button type="button" data-view="render" aria-pressed="true">Rendered</button>
+            <button type="button" data-view="source" aria-pressed="false">Original</button>
+          </div>
+        </div>
+
+        <div class="viewport" id="viewport" data-view="render">
+          <video id="video" muted loop playsinline preload="auto" aria-label="Original video"></video>
+          <canvas id="output" aria-label="Text rendering of the video"></canvas>
+          <p class="preview-message" id="preview-message" role="status" hidden></p>
+        </div>
+
+        <div class="transport">
+          <button class="play-button" id="play" type="button" aria-label="Play video" disabled>
+            <span aria-hidden="true"></span>
+          </button>
+          <output class="time" id="time" for="timeline">0:00</output>
+          <input type="range" id="timeline" min="0" max="1" step="0.01" value="0" aria-label="Video position" disabled>
+          <span class="time" id="duration">0:00</span>
+        </div>
+      </section>
+
+      <aside class="panel controls" aria-label="Video controls">
+        <div class="panel-bar">
+          <h2>Controls</h2>
+          <button type="button" class="text-button" id="reset">Reset</button>
+        </div>
+        <div class="control-body">
+          <div class="control">
+            <h3>Source</h3>
+            <div class="file-info">
+              <span class="file-icon" aria-hidden="true"><span></span></span>
+              <div>
+                <strong id="source-name">Saturn loop</strong>
+                <span id="source-meta">Built-in clip</span>
+              </div>
+            </div>
+            <input id="file" type="file" accept="video/*" hidden>
+            <button type="button" class="upload" id="upload">
+              <span aria-hidden="true">↑</span> Choose video
+            </button>
+            <button type="button" class="text-button sample-button" id="sample" hidden>Use sample clip</button>
+          </div>
+
+          <fieldset class="control">
+            <legend>Preset</legend>
+            <div class="presets">
+              <label class="preset">
+                <input type="radio" name="preset" value="terminal" checked>
+                <span class="glyph-swatch terminal" aria-hidden="true">Aa</span>
+                <span>Terminal</span>
+              </label>
+              <label class="preset">
+                <input type="radio" name="preset" value="mono">
+                <span class="glyph-swatch mono" aria-hidden="true">Aa</span>
+                <span>Mono</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="control">
+            <div class="field-heading">
+              <label for="density">Density</label>
+              <output id="density-value" for="density">112</output>
+            </div>
+            <input type="range" id="density" min="32" max="176" step="4" value="112" aria-label="Density in columns">
+            <div class="range-labels" aria-hidden="true"><span>Coarse</span><span>Fine</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <p class="privacy"><span aria-hidden="true"></span> Video stays on your device.</p>
+  </main>
+  <script type="module" src="../demo/studio.js"></script>
+</body>
+</html>

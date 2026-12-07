@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <title>Docs — GlyphStage</title>
+  <link rel="stylesheet" href="../../library.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-content">
+    <a class="brand" href="../../ascii/" aria-label="GlyphStage home">
+      <img src="../../demo/assets/glyphstage-logo.png" alt="" width="25" height="34">
+      GlyphStage
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../../ascii/">Library</a>
+      <a href="../../ascii/category/cosmos/">Space</a>
+      <a href="../../ascii/use/">Use cases</a>
+      <a href="../../ascii/docs/" aria-current="page">Docs</a>
+      <a href="https://github.com/7se7en72025/glyphstage">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="header-action" href="../../app/">Open editor <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+<main class="frame">
+<article class="subpage document">
+  <h1>Docs</h1>
+  <p>GlyphStage converts video frames to text on a canvas, using monochrome or terminal green.</p>
+  <section aria-labelledby="browser"><h2 id="browser">In the browser</h2><p>Open the editor, choose a local video, and adjust the preset or density. Switch between the rendered view and the original at any time.</p><a class="browse" href="../../app/">Open editor <span aria-hidden="true">↗</span></a></section>
+  <section aria-labelledby="javascript"><h2 id="javascript">In JavaScript</h2><p>Create a renderer from a video and canvas, then call it for each frame.</p>
+<pre><code>import { createGlyphRenderer } from "./src/index.js";
+
+const render = createGlyphRenderer(video, canvas, {
+  preset: "mono",
+  columns: 80,
+});
+
+function draw() {
+  render();
+  video.requestVideoFrameCallback(draw);
+}
+
+video.requestVideoFrameCallback(draw);</code></pre>
+    <a class="quiet-link" href="https://github.com/7se7en72025/glyphstage">Repository ↗</a>
+  </section>
+</article>
+</main>
+
+</body>
+</html>

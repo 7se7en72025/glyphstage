@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <title>Saturn loop — GlyphStage</title>
+  <link rel="stylesheet" href="../../library.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-content">
+    <a class="brand" href="../../ascii/" aria-label="GlyphStage home">
+      <img src="../../demo/assets/glyphstage-logo.png" alt="" width="25" height="34">
+      GlyphStage
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../../ascii/">Library</a>
+      <a href="../../ascii/category/cosmos/">Space</a>
+      <a href="../../ascii/use/">Use cases</a>
+      <a href="../../ascii/docs/">Docs</a>
+      <a href="https://github.com/7se7en72025/glyphstage">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="header-action" href="../../app/">Open editor <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+<main class="frame">
+<section class="hero scene-hero">
+  <div class="hero-copy">
+    <a class="quiet-link" href="../category/cosmos/">← Space</a>
+    <h1>Saturn<br><span>loop.</span></h1>
+    <p>A ringed planet in a six-second loop, drawn in moving text.</p>
+    <a class="browse" href="../../app/">Open in editor <span aria-hidden="true">↗</span></a>
+  </div>
+  <figure class="feature">
+  <div class="art">
+    <video id="featured-video" src="../../demo/assets/saturn.webm" muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <canvas id="featured-frame" aria-label="Saturn with rings rendered in text">A text rendering of Saturn with rings.</canvas>
+    <p id="feature-error" class="feature-error" role="status" hidden>Preview unavailable.</p>
+  </div>
+  <figcaption>
+    <button class="play" id="feature-play" type="button" aria-label="Play Saturn loop" disabled><span aria-hidden="true"></span></button>
+    <div class="feature-label"><strong>Saturn loop</strong><span>Space</span></div>
+    <a class="feature-editor" href="../../demo/assets/saturn.webm">Source clip <span aria-hidden="true">↗</span></a>
+  </figcaption>
+</figure>
+</section>
+</main>
+<script type="module" src="../../scene-player.js"></script>
+</body>
+</html>

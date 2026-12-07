@@ -4,7 +4,7 @@ Render an HTML video as animated text on a canvas. GlyphStage is a dependency-fr
 
 ## Try it locally
 
-Clone this repository and start a static server from its root, for example with `python -m http.server 8000`. Open `http://localhost:8000/demo/`, choose a video, and press play. The demo processes the file in your browser.
+Clone this repository and start a static server from its root, for example with `python -m http.server 8000 --bind 127.0.0.1`. Open `http://localhost:8000/ascii/` to browse the motion library or `http://localhost:8000/app/` to open the editor. Use **Choose video** to try your own file, then adjust the preset and density. The editor processes the file in your browser.
 
 ## Use the renderer
 

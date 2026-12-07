@@ -1,0 +1,14 @@
+@import url("https://api.fontshare.com/v2/css?f%5B%5D=satoshi%401&display=swap");
+
+@font-face {
+  font-family: "Geist Pixel Square";
+  src: url("./fonts/GeistPixel-Square.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Geist Pixel Square", "Cascadia Mono", monospace;
+  --font-body: Satoshi, Inter, "Segoe UI", sans-serif;
+}
