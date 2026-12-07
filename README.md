@@ -1,6 +1,6 @@
-# ASCII Stage
+# GlyphStage
 
-Render an HTML video as live ASCII art on a canvas. ASCII Stage is a dependency-free JavaScript library with monochrome and terminal-green presets.
+Render an HTML video as animated text on a canvas. GlyphStage is a dependency-free JavaScript library with monochrome and terminal-green presets.
 
 ## Try it locally
 
@@ -11,11 +11,11 @@ Clone this repository and start a static server from its root, for example with 
 Give the renderer a video element and a canvas. Call the returned function once for each frame you want to draw.
 
 ```js
-import { createAsciiRenderer } from "./src/index.js";
+import { createGlyphRenderer } from "./src/index.js";
 
 const video = document.querySelector("video");
 const canvas = document.querySelector("canvas");
-const renderFrame = createAsciiRenderer(video, canvas, {
+const renderFrame = createGlyphRenderer(video, canvas, {
   columns: 80,
   preset: "terminal",
 });

@@ -3,7 +3,7 @@ const presets = {
   terminal: { glyphs: " .,:;ox%#@", foreground: "#74ff9d" },
 };
 
-export function createAsciiRenderer(video, canvas, { columns = 80, preset = "mono" } = {}) {
+export function createGlyphRenderer(video, canvas, { columns = 80, preset = "mono" } = {}) {
   if (!Number.isInteger(columns) || columns < 1 || columns > 240) {
     throw new RangeError("columns must be an integer from 1 to 240.");
   }
@@ -15,7 +15,7 @@ export function createAsciiRenderer(video, canvas, { columns = 80, preset = "mon
   const sample = sampleCanvas.getContext("2d", { willReadFrequently: true });
   const output = canvas.getContext("2d");
   if (!sample || !output) {
-    throw new Error("ASCII Stage requires a 2D canvas context.");
+    throw new Error("GlyphStage requires a 2D canvas context.");
   }
 
   const { glyphs, foreground } = presets[preset];

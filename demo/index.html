@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASCII Stage Demo</title>
+<title>GlyphStage Demo</title>
 <style>
   :root { color-scheme: dark; font: 100% system-ui; background: #101216; color: #f5f5f5; }
   body { margin: 0 auto; padding: 2rem 1rem; max-width: 65rem; }
@@ -16,7 +16,7 @@
   video { min-height: 8rem; }
 </style>
 <main>
-  <h1>ASCII Stage</h1>
+  <h1>GlyphStage</h1>
   <div class="controls">
     <label>Video <input id="file" type="file" accept="video/*"></label>
     <label>Preset
@@ -26,20 +26,20 @@
       </select>
     </label>
   </div>
-  <p id="status" role="status">Choose a video to preview it as ASCII.</p>
+  <p id="status" role="status">Choose a video to see it rendered as text.</p>
   <div class="preview">
     <figure>
       <figcaption>Original</figcaption>
       <video id="video" controls playsinline muted loop></video>
     </figure>
     <figure>
-      <figcaption>ASCII output</figcaption>
-      <canvas id="output" aria-label="ASCII rendering of the selected video"></canvas>
+      <figcaption>Text rendering</figcaption>
+      <canvas id="output" aria-label="Text rendering of the selected video"></canvas>
     </figure>
   </div>
 </main>
 <script type="module">
-  import { createAsciiRenderer } from "../src/index.js";
+  import { createGlyphRenderer } from "../src/index.js";
 
   const file = document.querySelector("#file");
   const preset = document.querySelector("#preset");
@@ -56,7 +56,7 @@
   }
 
   function selectPreset() {
-    renderFrame = createAsciiRenderer(video, canvas, { preset: preset.value });
+    renderFrame = createGlyphRenderer(video, canvas, { preset: preset.value });
     renderFrame();
   }
   preset.addEventListener("change", selectPreset);
