@@ -1,0 +1,12 @@
+{
+  "name": "ascii-stage",
+  "version": "0.1.0",
+  "description": "Render browser video as live ASCII art on a canvas.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/7se7en72025/ascii-stage.git"
+  }
+}
