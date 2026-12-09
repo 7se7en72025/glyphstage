@@ -9,6 +9,13 @@
 }
 .copy-button:not(:disabled):hover { border-color: currentColor; }
 .copy-status, .gif-note { color: var(--muted); font: 12px/1.35 var(--mono); }
+.copy-star {
+  color: #dbc484;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.copy-star:hover { color: #f3f1ec; }
 .copy-dialog {
   width: min(560px, calc(100% - 28px));
   padding: 14px;

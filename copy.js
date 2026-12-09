@@ -1,6 +1,6 @@
 let manualCopy;
 
-function showManualCopy(text) {
+function showManualCopy(text, onCopy) {
   if (!manualCopy) {
     manualCopy = document.createElement("dialog");
     manualCopy.className = "copy-dialog";
@@ -14,6 +14,7 @@ function showManualCopy(text) {
   }
   const field = manualCopy.querySelector("textarea");
   field.value = text;
+  field.oncopy = onCopy;
   manualCopy.showModal();
   field.focus();
   field.select();
@@ -21,6 +22,17 @@ function showManualCopy(text) {
 
 export function bindCopy(button, getText) {
   const status = button.closest(".copy-actions").querySelector(".copy-status");
+  function showCopied() {
+    status.textContent = button.dataset.copyLink !== undefined ? "Link copied. " : "Text copied. ";
+    const star = document.createElement("a");
+    star.className = "copy-star";
+    star.href = "https://github.com/7se7en72025/glyphstage";
+    star.target = "_blank";
+    star.rel = "noopener";
+    star.textContent = "Star GlyphStage on GitHub";
+    status.append(star);
+  }
+
   button.disabled = false;
   button.addEventListener("click", async () => {
     status.textContent = "";
@@ -37,9 +49,9 @@ export function bindCopy(button, getText) {
     }
     try {
       await navigator.clipboard.writeText(text);
-      status.textContent = button.dataset.copyLink !== undefined ? "Link copied." : "Text copied.";
+      showCopied();
     } catch {
-      showManualCopy(text);
+      showManualCopy(text, showCopied);
     }
   });
 }

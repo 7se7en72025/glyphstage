@@ -43,6 +43,12 @@
 .main-nav a:hover, .main-nav a[aria-current] { color: #f3f1ec; }
 .main-nav a[aria-current] { box-shadow: inset 0 -2px #dbc484; }
 .main-nav span { color: #dbc484; }
+.main-nav .repo-star {
+  padding-inline: 8px;
+  border: 1px solid #65543b;
+  color: #dbc484;
+}
+.main-nav .repo-star:hover { background: #252015; }
 .header-action {
   display: inline-flex;
   align-items: center;
