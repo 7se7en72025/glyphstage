@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#09090b">
   <title>GlyphStage — Video playground</title>
   <link rel="stylesheet" href="../demo/studio.css">
+  <script type="module" src="../site-metrics.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -15,13 +16,14 @@
       GlyphStage
     </a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="../ascii/">Library</a>
+      <a href="../ascii/">Scenes</a>
+      <a href="../ascii/category/landscapes/">Landscapes</a>
       <a href="../ascii/category/cosmos/">Space</a>
       <a href="../ascii/use/">Use cases</a>
       <a href="../ascii/docs/">Docs</a>
       <a href="https://github.com/7se7en72025/glyphstage">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
-    <a class="header-action" href="../ascii/">Browse library <span aria-hidden="true">→</span></a>
+    <a class="header-action" href="../app/" aria-current="page">Editor</a>
   </div>
 </header>
 
@@ -54,6 +56,12 @@
           <output class="time" id="time" for="timeline">0:00</output>
           <input type="range" id="timeline" min="0" max="1" step="0.01" value="0" aria-label="Video position" disabled>
           <span class="time" id="duration">0:00</span>
+        </div>
+        <div class="copy-actions">
+          <button class="copy-button" type="button" data-copy-frame disabled>Copy frame as text</button>
+          <button class="copy-button" type="button" data-export-gif aria-describedby="gif-limit" disabled>Download GIF</button>
+          <span class="gif-note" id="gif-limit">First 10 seconds of the rendered clip</span>
+          <span class="copy-status" role="status"></span>
         </div>
       </section>
 

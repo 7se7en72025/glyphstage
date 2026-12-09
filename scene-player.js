@@ -1,10 +1,18 @@
 import { createGlyphRenderer } from "./src/index.js";
+import { bindCopy } from "./copy.js";
+import { bindGifExport, encodeVideoGif } from "./gif-export.js";
 
 const video = document.querySelector("#featured-video");
 const canvas = document.querySelector("#featured-frame");
 const play = document.querySelector("#feature-play");
 const featureError = document.querySelector("#feature-error");
-const renderFrame = createGlyphRenderer(video, canvas, { columns: 120 });
+const copyFrame = document.querySelector("[data-copy-frame]");
+const renderOptions = { columns: 120 };
+const renderFrame = createGlyphRenderer(video, canvas, renderOptions);
+const setGifReady = bindGifExport(document.querySelector("[data-export-gif]"), async reportProgress => ({
+  blob: await encodeVideoGif(video.currentSrc, renderOptions, reportProgress),
+  name: "saturn-loop.gif",
+}));
 
 function updatePlayback() {
   play.dataset.playing = !video.paused;
@@ -19,6 +27,8 @@ function drawNextFrame() {
 function preparePreview() {
   if (!renderFrame()) return;
   play.disabled = false;
+  bindCopy(copyFrame, () => renderFrame({ asText: true }));
+  setGifReady(true);
   video.requestVideoFrameCallback(drawNextFrame);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) video.play().catch(updatePlayback);
 }
@@ -26,6 +36,8 @@ function preparePreview() {
 function showPreviewError() {
   featureError.hidden = false;
   play.disabled = true;
+  copyFrame.disabled = true;
+  setGifReady(false);
 }
 
 video.addEventListener("play", updatePlayback);

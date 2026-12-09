@@ -1,0 +1,29 @@
+.copy-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; }
+.copy-button {
+  padding: 7px 10px;
+  border: 1px solid #4a4a4e;
+  background: #101012;
+  color: #f3f1ec;
+  font: 500 12px/1.35 var(--mono);
+  text-decoration: none;
+}
+.copy-button:not(:disabled):hover { border-color: currentColor; }
+.copy-status, .gif-note { color: var(--muted); font: 12px/1.35 var(--mono); }
+.copy-dialog {
+  width: min(560px, calc(100% - 28px));
+  padding: 14px;
+  border: 1px solid #4a4a4e;
+  background: #101012;
+  color: #f3f1ec;
+}
+.copy-dialog::backdrop { background: rgb(0 0 0 / .65); }
+.copy-dialog textarea {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+  resize: vertical;
+  background: #08080a;
+  color: inherit;
+  font: 12px/1.35 var(--mono);
+}

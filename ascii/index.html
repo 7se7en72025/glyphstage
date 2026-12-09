@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#09090b">
   <title>Motion Library — GlyphStage</title>
   <link rel="stylesheet" href="../library.css">
+  <script type="module" src="../site-metrics.js"></script>
 </head>
 <body>
 <header class="site-header">
@@ -15,7 +16,8 @@
       GlyphStage
     </a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="../ascii/" aria-current="page">Library</a>
+      <a href="../ascii/" aria-current="page">Scenes</a>
+      <a href="../ascii/category/landscapes/">Landscapes</a>
       <a href="../ascii/category/cosmos/">Space</a>
       <a href="../ascii/use/">Use cases</a>
       <a href="../ascii/docs/">Docs</a>
@@ -25,43 +27,90 @@
   </div>
 </header>
 <main class="frame">
-<section class="hero library-hero" aria-labelledby="library-title">
-  <div class="hero-copy">
-    <div>
-      <h1 id="library-title">Motion library</h1>
-      <p>Looping scenes drawn from text. Preview a scene or bring it into the editor.</p>
-    </div>
-    <div class="hero-actions"><a class="quiet-link" href="./use/">Use cases</a><a class="browse" href="#scenes">Browse scenes <span aria-hidden="true">↓</span></a></div>
-  </div>
-  <figure class="feature">
-  <div class="art">
-    <video id="featured-video" src="../demo/assets/saturn.webm" muted loop playsinline preload="auto" aria-hidden="true"></video>
-    <canvas id="featured-frame" aria-label="Saturn with rings rendered in text">A text rendering of Saturn with rings.</canvas>
-    <p id="feature-error" class="feature-error" role="status" hidden>Preview unavailable.</p>
-  </div>
-  <figcaption>
-    <div class="feature-label"><strong>Saturn loop</strong><span>Space</span></div>
-    <button class="play" id="feature-play" type="button" aria-label="Play Saturn loop" disabled><span aria-hidden="true"></span></button>
-    <a class="feature-editor" href="./saturn-loop/">View scene <span aria-hidden="true">↗</span></a>
-  </figcaption>
-</figure>
+<section class="library-intro" aria-labelledby="library-title">
+  <h1 id="library-title">Motion library</h1>
+  <p>Six animated landscapes, rendered live in text.</p>
 </section>
-<section class="catalog" id="scenes" aria-labelledby="scenes-title">
+<section class="catalog home-scenes" id="scenes" aria-labelledby="scenes-title">
   <div class="catalog-header">
     <div class="catalog-title">
       <h2 id="scenes-title">Scenes</h2>
-      <span class="results" id="scene-count" aria-live="polite">1 scene</span>
+      <span class="results" id="scene-count" aria-live="polite">8 scenes</span>
     </div>
-    <div class="search-wrap">
-  <label class="sr-only" for="scene-search">Search scenes</label>
-  <input type="search" id="scene-search" placeholder="Search scenes">
-</div>
+    <nav class="filters" aria-label="Scene categories">
+      <a href="#scenes" id="show-all-scenes" aria-current="page">All</a>
+      <a href="./category/landscapes/">Landscapes</a>
+      <a href="../ascii/category/cosmos/">Space</a>
+    </nav>
+    <div class="catalog-actions">
+      <button class="preview-toggle" type="button" data-preview-toggle hidden>Pause previews</button>
+      <div class="search-wrap">
+        <label class="sr-only" for="scene-search">Search scenes</label>
+        <input type="search" id="scene-search" placeholder="Search scenes">
+      </div>
+    </div>
   </div>
-  <nav class="filters" aria-label="Scene categories">
-    <a href="../ascii/#scenes" aria-current="page">All</a>
-    <a href="../ascii/category/cosmos/">Space</a>
-  </nav>
   <div class="scene-grid">
+    <article class="scene-card" data-scene="neon rain" data-landscape="neon-rain">
+      <a href="../ascii/landscape/?scene=neon-rain">
+        <div class="card-art live-card-art">
+          <img src="../demo/assets/landscapes/neon-rain.webp" width="1440" height="810" alt="" loading="lazy">
+          <canvas aria-hidden="true" hidden></canvas>
+        </div>
+        <div class="card-body"><div><h3>Neon Rain</h3><span>Landscapes</span></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+      </a>
+    </article>
+    <article class="scene-card" data-scene="torii moon" data-landscape="torii-moon">
+      <a href="../ascii/landscape/?scene=torii-moon">
+        <div class="card-art live-card-art">
+          <img src="../demo/assets/landscapes/torii-moon.webp" width="1440" height="810" alt="" loading="lazy">
+          <canvas aria-hidden="true" hidden></canvas>
+        </div>
+        <div class="card-body"><div><h3>Torii Moon</h3><span>Landscapes</span></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+      </a>
+    </article>
+    <article class="scene-card" data-scene="cloudline express" data-landscape="cloudline-express">
+      <a href="../ascii/landscape/?scene=cloudline-express">
+        <div class="card-art live-card-art">
+          <img src="../demo/assets/landscapes/cloudline-express.webp" width="1440" height="810" alt="" loading="lazy">
+          <canvas aria-hidden="true" hidden></canvas>
+        </div>
+        <div class="card-body"><div><h3>Cloudline Express</h3><span>Landscapes</span></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+      </a>
+    </article>
+    <article class="scene-card" data-scene="aurora cabin" data-landscape="aurora-cabin">
+      <a href="../ascii/landscape/?scene=aurora-cabin">
+        <div class="card-art live-card-art">
+          <img src="../demo/assets/landscapes/aurora-cabin.webp" width="1440" height="810" alt="" loading="lazy">
+          <canvas aria-hidden="true" hidden></canvas>
+        </div>
+        <div class="card-body"><div><h3>Aurora Cabin</h3><span>Landscapes</span></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+      </a>
+    </article>
+    <article class="scene-card" data-scene="skyfall isles" data-landscape="skyfall-isles">
+      <a href="../ascii/landscape/?scene=skyfall-isles">
+        <div class="card-art live-card-art">
+          <img src="../demo/assets/landscapes/skyfall-isles.webp" width="1440" height="810" alt="" loading="lazy">
+          <canvas aria-hidden="true" hidden></canvas>
+        </div>
+        <div class="card-body"><div><h3>Skyfall Isles</h3><span>Landscapes</span></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+      </a>
+    </article>
+    <article class="scene-card" data-scene="stormlight coast" data-landscape="stormlight-coast">
+      <a href="../ascii/landscape/?scene=stormlight-coast">
+        <div class="card-art live-card-art">
+          <img src="../demo/assets/landscapes/stormlight-coast.webp" width="1440" height="810" alt="" loading="lazy">
+          <canvas aria-hidden="true" hidden></canvas>
+        </div>
+        <div class="card-body"><div><h3>Stormlight Coast</h3><span>Landscapes</span></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+      </a>
+    </article>
+    <article class="scene-card" data-scene="lauterbrunnen switzerland swiss village waterfall cliffs alps landscapes">
+      <a href="./lauterbrunnen/">
+        <div class="card-art"><img class="scenery-image" src="../demo/assets/lauterbrunnen-ascii.png" width="1080" height="1616" alt=""></div>
+        <div class="card-body"><div><h3>Lauterbrunnen</h3><span>Landscapes</span></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+      </a>
+    </article>
     <article class="scene-card" data-scene="saturn loop planet orbit rings space">
       <a href="../ascii/saturn-loop/">
         <div class="card-art"><img src="../demo/assets/saturn-preview.png" width="380" height="208" alt=""></div>
@@ -72,7 +121,6 @@
   <p id="no-scenes" class="no-scenes" hidden>No scenes match your search.</p>
 </section>
 </main>
-<script type="module" src="../scene-player.js"></script>
 <script type="module" src="../library.js"></script>
 </body>
 </html>

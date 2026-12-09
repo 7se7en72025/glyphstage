@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <title>Landscape scene — GlyphStage</title>
+  <link rel="stylesheet" href="../../library.css">
+  <script type="module" src="../../site-metrics.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-content">
+    <a class="brand" href="../../ascii/" aria-label="GlyphStage home">
+      <img src="../../demo/assets/glyphstage-logo.png" alt="" width="25" height="34">
+      GlyphStage
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../../ascii/">Scenes</a>
+      <a href="../../ascii/category/landscapes/" aria-current="location">Landscapes</a>
+      <a href="../../ascii/category/cosmos/">Space</a>
+      <a href="../../ascii/use/">Use cases</a>
+      <a href="../../ascii/docs/">Docs</a>
+      <a href="https://github.com/7se7en72025/glyphstage">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="header-action" href="../../app/">Open editor <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+<main class="frame" data-landscape-page>
+<section class="hero library-hero">
+  <div class="hero-copy">
+    <div>
+      <a class="quiet-link" href="../category/landscapes/">← Landscapes</a>
+      <h1>Landscape scene</h1>
+      <p data-landscape-description></p>
+    </div>
+    <nav class="scene-pagination" aria-label="Browse landscapes" hidden>
+      <a class="quiet-link" data-landscape-prev href="../category/landscapes/"><span aria-hidden="true">←</span> Previous</a>
+      <a class="quiet-link" data-landscape-next href="../category/landscapes/">Next <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+  <figure class="feature landscape-feature">
+    <div class="art">
+      <img class="landscape-poster" width="1440" height="810" alt="">
+      <canvas width="960" height="540" aria-label="Animated landscape" hidden></canvas>
+      <p class="feature-error" data-landscape-status role="status" hidden></p>
+    </div>
+    <figcaption>
+      <div class="feature-label"><strong data-landscape-name>Landscape scene</strong><span>10-second loop</span></div>
+      <div class="scene-transport">
+        <button class="play" type="button" data-landscape-play aria-label="Play scene" disabled><span aria-hidden="true"></span></button>
+        <div class="landscape-modes" role="group" aria-label="Scene rendering">
+          <button type="button" data-landscape-mode="text" aria-pressed="true" disabled>Text</button>
+          <button type="button" data-landscape-mode="art" aria-pressed="false" disabled>Art</button>
+        </div>
+      </div>
+    </figcaption>
+  </figure>
+  <div class="copy-actions">
+    <button class="copy-button" type="button" data-copy-frame disabled>Copy frame as text</button>
+    <button class="copy-button" type="button" data-copy-link disabled>Copy scene link</button>
+    <button class="copy-button" type="button" data-export-gif disabled>Download GIF</button>
+    <span class="copy-status" role="status"></span>
+  </div>
+</section>
+</main>
+<script type="module" src="../../landscape-player.js"></script>
+</body>
+</html>

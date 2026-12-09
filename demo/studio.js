@@ -1,4 +1,6 @@
 import { createGlyphRenderer } from "../src/index.js";
+import { bindCopy } from "../copy.js";
+import { bindGifExport, encodeVideoGif } from "../gif-export.js";
 
 const video = document.querySelector("#video");
 const canvas = document.querySelector("#output");
@@ -10,6 +12,7 @@ const sample = document.querySelector("#sample");
 const sourceName = document.querySelector("#source-name");
 const sourceMeta = document.querySelector("#source-meta");
 const play = document.querySelector("#play");
+const copyFrame = document.querySelector("[data-copy-frame]");
 const timeline = document.querySelector("#timeline");
 const time = document.querySelector("#time");
 const duration = document.querySelector("#duration");
@@ -20,10 +23,17 @@ const presets = document.querySelectorAll("[name=preset]");
 const sampleUrl = new URL("./assets/saturn.webm", import.meta.url);
 
 let objectUrl;
+let selectedVideo;
 let sampleSource;
 let loadVersion = 0;
 let frameId;
 let renderFrame;
+
+const setGifReady = bindGifExport(document.querySelector("[data-export-gif]"), async reportProgress => {
+  const source = selectedVideo ?? video.currentSrc;
+  const name = selectedVideo ? selectedVideo.name.replace(/\.[^.]+$/, "") : "saturn-loop";
+  return { blob: await encodeVideoGif(source, rendererOptions(), reportProgress), name: name + "-glyphstage.gif" };
+});
 
 function setView(view) {
   viewport.dataset.view = view;
@@ -33,10 +43,14 @@ function setView(view) {
   if (view === "render") draw();
 }
 
+function rendererOptions() {
+  const preset = document.querySelector("[name=preset]:checked").value;
+  return { columns: Number(density.value), preset };
+}
+
 function updateRenderer() {
   densityValue.value = density.value;
-  const preset = document.querySelector("[name=preset]:checked").value;
-  renderFrame = createGlyphRenderer(video, canvas, { columns: Number(density.value), preset });
+  renderFrame = createGlyphRenderer(video, canvas, rendererOptions());
   draw();
 }
 
@@ -66,6 +80,8 @@ function showMessage(text) {
 
 async function loadVideo(selected) {
   const version = ++loadVersion;
+  selectedVideo = selected;
+  setGifReady(false);
   if (frameId !== undefined) {
     video.cancelVideoFrameCallback(frameId);
     frameId = undefined;
@@ -78,6 +94,7 @@ async function loadVideo(selected) {
   sourceMeta.textContent = selected ? "Local file" : "Built-in clip";
   sample.hidden = !selected;
   play.disabled = true;
+  copyFrame.disabled = true;
   timeline.disabled = true;
   timeline.value = "0";
   time.value = duration.textContent = "0:00";
@@ -105,6 +122,8 @@ async function loadVideo(selected) {
 video.addEventListener("loadeddata", () => {
   showMessage("");
   play.disabled = false;
+  copyFrame.disabled = false;
+  setGifReady(Number.isFinite(video.duration) && video.duration > 0);
   if (Number.isFinite(video.duration) && video.duration > 0) {
     timeline.max = video.duration;
     timeline.disabled = false;
@@ -118,6 +137,8 @@ video.addEventListener("loadeddata", () => {
 });
 
 video.addEventListener("error", () => {
+  copyFrame.disabled = true;
+  setGifReady(false);
   showMessage(objectUrl ? "This video couldn’t play. Try another file." : "The sample couldn’t load. Choose a video to continue.");
 });
 
@@ -152,5 +173,6 @@ document.querySelector("#reset").addEventListener("click", () => {
   setView("render");
 });
 
+bindCopy(copyFrame, () => renderFrame({ asText: true }));
 updateRenderer();
 loadVideo();
